@@ -1,0 +1,39 @@
+---
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import PageHeader from '@sections/content/PageHeader.astro';
+import ContentSection from '@sections/content/ContentSection.astro';
+import CTA from '@sections/marketing/CTA.astro';
+import { siteConfig } from '@/config';
+---
+
+<MarketingLayout
+  title={`Untitled Horror Game - ${siteConfig.name}`}
+  description="Depression is a monster, and for once, you can hit it. A co-op horror game about nightmares, in development in Unreal Engine."
+>
+  <PageHeader
+    title="Depression is a monster, and for once, you can hit it."
+    subtitle="A co-op horror game about diving into people's nightmares to confront what's hurting them."
+    align="center"
+    maxWidth="lg"
+  />
+
+  <ContentSection
+    title="What I can say so far"
+    maxWidth="lg"
+    background="muted"
+    content={[
+      "Most of us have watched someone we love struggle and felt helpless. This game starts from that feeling: what if you could see the thing that's hurting them, and do something about it?",
+      "It's a horror game for one to four players, built in Unreal Engine. Expect more investigation than combat, and a story I'm keeping to myself for now.",
+      "I'm using AI as a copilot for design, research and code. The art comes from assets I've bought or reused, not from AI.",
+      "It's early. There's no title, no release date and nothing to show yet.",
+    ]}
+  />
+
+  <CTA
+    title="Follow along"
+    description="I'll write about how it's being made as it comes together, without spoilers."
+    action={{ label: 'Read the devlog', href: '/blog' }}
+    secondaryAction={{ label: 'All projects', href: '/projects' }}
+    background="default"
+  />
+</MarketingLayout>

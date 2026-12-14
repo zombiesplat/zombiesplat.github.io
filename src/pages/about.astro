@@ -1,98 +1,98 @@
 ---
 import MarketingLayout from '@/layouts/MarketingLayout.astro';
 import PageHeader from '@sections/content/PageHeader.astro';
-import StatsSection from '@sections/social-proof/StatsSection.astro';
-import VideoEmbed from '@sections/content/VideoEmbed.astro';
 import ValuesSection from '@sections/team/ValuesSection.astro';
-import TeamSection from '@sections/team/TeamSection.astro';
 import ContentSection from '@sections/content/ContentSection.astro';
 import CTA from '@sections/marketing/CTA.astro';
 import { siteConfig } from '@/config';
 
-const team = [
-  {
-    name: 'Zombie Splat',
-    role: 'Developer & Creator',
-    bio: 'Passionate about software development and building cool things on the web. Welcome to my devlog!',
-    avatar: '/images/team/zombiesplat-profile-square.png',
-  },
-];
-
 const values = [
+  {
+    title: 'Ship it',
+    description:
+      "A side project only counts once someone else can use it. I'd rather put out something small and real than keep polishing something nobody sees.",
+  },
   {
     title: 'Continuous Learning',
     description:
-      'The best part about being a developer is that there is always something new to learn. I document my process here.',
-  },
-  {
-    title: 'Open Source',
-    description:
-      "I believe in sharing knowledge and code. Many of my projects are open source and available for everyone to learn from.",
+      'The best part of being a developer is that there is always something new to learn. I write down what I learn here.',
   },
   {
     title: 'Quality Craft',
     description:
-      'Whether it is a game or a web app, I strive for clean code and a great user experience.',
+      'Whether it is a website, an app or a game, I care about clean code and a great experience for the people using it.',
   },
   {
-    title: 'Game Development',
+    title: 'AI as a Copilot',
     description:
-      "I'm currently focused on learning and sharing my journey in game development, from prototypes to finished projects.",
+      'I use AI to plan, research and write code faster. The decisions, the taste and the responsibility stay with me.',
   },
 ];
-
 ---
 
 <MarketingLayout
   title={`About - ${siteConfig.name}`}
-  description="Learn about the journey of Asterisk Pound in software engineering and game development."
+  description="Who I am, what I'm building, and what this site is for."
 >
-  <PageHeader title="Welcome to my devlog and showcase" align="left" maxWidth="lg">
+  <PageHeader title="Hi, I'm Alan." align="left" maxWidth="lg">
+    <img
+      src="/images/team/zombiesplat-profile-square.png"
+      alt="Alan Asher"
+      width="96"
+      height="96"
+      class="mt-6 w-24 h-24 rounded-full border border-border"
+    />
     <p class="mt-6 text-lg text-text-muted leading-relaxed">
-      I've had this domain for 19 years, and it's finally time to give it a purpose other than email. Asterisk Pound is where I chronicle my journey in development, game development and showcase my various projects.
+      I'm a software engineer and engineering leader. I've spent my career building and scaling SaaS
+      platforms in healthcare, logistics and gentech, and leading the teams that build them.
     </p>
     <p class="mt-4 text-lg text-text-muted leading-relaxed">
-      Soon, I'll be launching a YouTube channel to share more in-depth look at my process. For now, this site serves as my digital garden and portfolio.
+      I've had the Asterisk Pound domain for 19 years. For most of them it only handled email. Now it's
+      where I write about what I'm building, what I'm learning, and what it's like to do this work.
     </p>
   </PageHeader>
 
-  <VideoEmbed
-    title="Coming Soon: YouTube Journey"
-    subtitle="I'm preparing to launch a channel to share my game development journey."
-    videoId="dQw4w9WgXcQ"
-    provider="youtube"
-    maxWidth="lg"
-    background="muted"
-  />
+  <ContentSection title="What I'm building now" maxWidth="lg" background="muted">
+    <ul class="space-y-4">
+      <li>
+        <a href="/projects" class="font-medium text-primary hover:underline">DCI Scores</a>: a
+        site for drum corps scores, rankings and history going back to 1972. Built with Laravel and Vue.
+      </li>
+      <li>
+        <a href="/projects" class="font-medium text-primary hover:underline">The DCI Scores app</a>:
+        my first real app, on iPhone and Android, written in PHP with NativePHP.
+        <a href="/blog/i-finally-built-an-app" class="text-primary hover:underline">How it went</a>.
+      </li>
+      <li>
+        <a href="/projects/horror-game" class="font-medium text-primary hover:underline">An unannounced horror game</a>:
+        a co-op game about nightmares, being built in Unreal Engine. I can't say much yet.
+      </li>
+    </ul>
+  </ContentSection>
 
   <ValuesSection
-    title="My focus"
+    title="How I work"
     items={values}
     variant="card"
     columns={2}
     background="default"
   />
 
-  <TeamSection
-      title="The person behind the screen"
-      members={team}
-      columns={1}
-      background="muted"
-  />
-
   <ContentSection
-    title="My Journey"
+    title="What you'll find here"
+    maxWidth="lg"
+    background="muted"
     content={[
-      "Asterisk Pound has been a name I've held onto for a long time. It represents my passion for technology and creativity.",
-      "As I dive deeper into game development, I wanted a place to record my progress, the challenges I face, and the solutions I find. This site is exactly that.",
+      'The blog is part devlog, part notebook. Some posts are technical: testing Laravel apps, moving from jQuery to Vue, importing forty years of scores. Others are about the career itself: focus, burnout, and getting back to building.',
+      "If something here helped you, or you'd like to work together, I'd love to hear from you.",
     ]}
-    background="default"
   />
 
   <CTA
     title="Let's connect"
     description="Have a question or want to collaborate on a project? I'd love to hear from you."
     action={{ label: 'Get in Touch', href: '/contact' }}
-    background="muted"
+    secondaryAction={{ label: 'View Resume', href: '/resume' }}
+    background="default"
   />
 </MarketingLayout>

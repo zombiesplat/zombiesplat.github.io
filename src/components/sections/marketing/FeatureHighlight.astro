@@ -33,6 +33,8 @@ interface FeatureItem {
   image?: string;
   /** Icon name (if no image) */
   icon?: string;
+  /** App icon image shown on the icon panel (if no image) */
+  iconImage?: string;
   /** Bullet point highlights */
   highlights?: string[];
   /** Optional badge/label */
@@ -111,7 +113,16 @@ const hasHeading = title || subtitle;
                   </div>
                 ) : (
                   <div class="aspect-video rounded-2xl bg-linear-to-br from-primary/10 to-primary/5 border border-border flex items-center justify-center">
-                    {feature.icon ? (
+                    {feature.iconImage ? (
+                      <img
+                        src={feature.iconImage}
+                        alt={`${feature.title} icon`}
+                        width="128"
+                        height="128"
+                        class="w-32 h-32 rounded-[22%] shadow-xl"
+                        loading="lazy"
+                      />
+                    ) : feature.icon ? (
                       <Icon name={feature.icon} class="w-32 h-32 text-primary/40" />
                     ) : (
                       <div class="w-32 h-32 rounded-full bg-primary/20 flex items-center justify-center">

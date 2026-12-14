@@ -52,7 +52,7 @@ const highlightedFeatures = [
     title: 'DCI Scores for iOS & Android',
     description:
       'The DCI Scores mobile app, built in PHP with Laravel and NativePHP. It compiles to truly native SwiftUI and Jetpack Compose interfaces, with no web views, and runs a full Laravel runtime on the device.',
-    icon: 'lucide:smartphone',
+    iconImage: '/images/projects/dci-scores-app-icon.png',
     badge: 'Laravel & NativePHP',
     highlights: [
       'Native UI on iPhone and Android',
@@ -68,6 +68,32 @@ const highlightedFeatures = [
       label: 'Get it on Google Play',
       href: 'https://play.google.com/store/apps/details?id=com.dciscores.app',
     },
+  },
+  {
+    title: 'WePixel',
+    description:
+      "Turns a marching band's phones into one giant display. Each student's phone becomes a pixel, lighting its screen or flashlight on cue, while the director builds and runs the show from their own phone.",
+    iconImage: '/images/projects/wepixel-app-icon.png',
+    badge: 'Laravel, Rust & NativePHP · In development',
+    highlights: [
+      'Students join a show with a six-character code',
+      'Animations, scrolling text and images across the whole band',
+      'Camera-guided setup that finds where every phone is sitting',
+      'Cues synced in real time over websockets',
+    ],
+  },
+  {
+    title: 'Untitled Horror Game',
+    description:
+      "A co-op horror game about diving into people's nightmares to confront what's hurting them. It's early, and I'm keeping most of it under wraps for now.",
+    icon: 'lucide:moon',
+    badge: 'Unreal Engine · In development',
+    highlights: [
+      'Co-op for up to four players',
+      'Investigation first, combat second',
+      'Built with bought and reused art, not AI-generated art',
+    ],
+    cta: { label: 'Read the teaser', href: '/projects/horror-game' },
   },
 ];
 ---
@@ -91,7 +117,7 @@ const highlightedFeatures = [
   <CTA
     title="Want to see more?"
     description="I'm always working on something new. Check out my GitHub for more open-source experiments and projects."
-    action={{ label: 'Follow on GitHub', href: siteConfig.social.github }}
+    action={{ label: 'Follow on GitHub', href: siteConfig.social.github ?? '/contact' }}
     background="muted"
   />
 </MarketingLayout>

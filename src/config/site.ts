@@ -13,7 +13,7 @@ export const name = import.meta.env.SITE_NAME || 'Asterisk Pound';
 
 /** Site description for SEO and meta tags */
 export const description =
-  import.meta.env.SITE_DESCRIPTION || 'A devlog for game development and showcase of projects';
+  import.meta.env.SITE_DESCRIPTION || 'Devlog and projects: web apps, a mobile app, and a game in the works';
 
 /** Production URL of your site (used for sitemap, RSS, canonical URLs) */
 export const url = import.meta.env.SITE_URL || 'http://localhost:4321';
