@@ -42,6 +42,11 @@ interface FeatureItem {
     label: string;
     href: string;
   };
+  /** Optional second call to action, shown beside the first */
+  secondaryCta?: {
+    label: string;
+    href: string;
+  };
 }
 
 interface Props {
@@ -143,14 +148,18 @@ const hasHeading = title || subtitle;
                   </ul>
                 )}
 
-                {feature.cta && (
-                  <a
-                    href={feature.cta.href}
-                    class="inline-flex items-center gap-2 text-primary font-medium hover:underline"
-                  >
-                    {feature.cta.label}
-                    <Icon name="lucide:arrow-right" class="w-4 h-4" />
-                  </a>
+                {(feature.cta || feature.secondaryCta) && (
+                  <div class="flex flex-wrap gap-x-8 gap-y-3">
+                    {[feature.cta, feature.secondaryCta].filter(Boolean).map((cta) => (
+                      <a
+                        href={cta!.href}
+                        class="inline-flex items-center gap-2 text-primary font-medium hover:underline"
+                      >
+                        {cta!.label}
+                        <Icon name="lucide:arrow-right" class="w-4 h-4" />
+                      </a>
+                    ))}
+                  </div>
                 )}
               </div>
             </div>

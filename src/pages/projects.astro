@@ -39,7 +39,7 @@ const highlightedFeatures = [
     description:
       'A simplified view of scores for the drum and bugle corps competitions every summer. Providing fans with a clean, easy-to-read interface for tracking their favorite corps.',
     image: '/images/projects/dci-scores.png',
-    badge: 'Laravel & Bootstrap',
+    badge: 'Laravel & Vue',
     highlights: [
       'Real-time score tracking',
       'Historical competition data',
@@ -47,6 +47,27 @@ const highlightedFeatures = [
       'Performance-optimized data delivery',
     ],
     cta: { label: 'Visit dciscores.com', href: 'https://dciscores.com' },
+  },
+  {
+    title: 'DCI Scores for iOS & Android',
+    description:
+      'The DCI Scores mobile app, built in PHP with Laravel and NativePHP. It compiles to truly native SwiftUI and Jetpack Compose interfaces, with no web views, and runs a full Laravel runtime on the device.',
+    icon: 'lucide:smartphone',
+    badge: 'Laravel & NativePHP',
+    highlights: [
+      'Native UI on iPhone and Android',
+      'Scores, rankings and recaps on the go',
+      'Over-the-air updates with a crash-loop safety net',
+      'In-app subscriptions through the App Store and Google Play',
+    ],
+    cta: {
+      label: 'Download on the App Store',
+      href: 'https://apps.apple.com/us/app/dci-scores/id6805731386',
+    },
+    secondaryCta: {
+      label: 'Get it on Google Play',
+      href: 'https://play.google.com/store/apps/details?id=com.dciscores.app',
+    },
   },
 ];
 ---
@@ -62,7 +83,7 @@ const highlightedFeatures = [
 
   <FeatureHighlight
     title="Featured Work"
-    subtitle="Two major projects that showcase my experience in full-stack development and industry-specific solutions."
+    subtitle="Projects that showcase my experience in full-stack development and industry-specific solutions."
     features={highlightedFeatures}
     background="muted"
   />
