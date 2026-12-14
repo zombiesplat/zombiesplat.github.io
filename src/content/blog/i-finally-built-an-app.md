@@ -1,15 +1,15 @@
 ---
-title: "26 Years In, I Finally Built an App"
-description: "I've been a developer for 26 years and a web developer for 18, but I'd never shipped a real app. Now I have. Building it was the easy part. Waiting on the App Store was not."
+title: "19 Years In, I Finally Built an App"
+description: "I've been a developer for 19 years, but I'd never shipped a real app. Now I have. Building it was the easy part. Waiting on the App Store was not."
 publishedDate: 2026-12-13
 author: "Alan Asher"
 image: "/images/blog/i-finally-built-an-app.png"
 tags: ["dci-scores", "mobile", "nativephp", "laravel", "app-store", "side-projects"]
 draft: false
 ---
-# 26 Years In, I Finally Built an App
+# 19 Years In, I Finally Built an App
 
-I've been writing software for 26 years. For 18 of them I've been a web developer.
+I've been writing software for 19 years.
 
 In all that time I had never shipped an actual app, the kind you download from a store and that sits on your home screen.
 
@@ -97,7 +97,7 @@ On the web, if something's wrong, I fix it and deploy it, and it's done in minut
 
 The real lesson wasn't technical.
 
-When one round takes an afternoon, you learn by trying things. Submit, see what breaks, fix it, try again. That's how I've learned everything in 26 years of web work.
+When one round takes an afternoon, you learn by trying things. Submit, see what breaks, fix it, try again. That's how I've learned everything in 19 years of web work.
 
 When one round takes two and a half weeks, that approach costs you months. And I didn't know a round would take that long until I was already in it, so it never occurred to me to ask for help before I started.
 
@@ -110,6 +110,6 @@ If I did it again, before I submitted anything, I would:
 
 ---
 
-After 26 years, I finally have an app. It took one day to get something working, and about two months to get it into people's hands.
+After 19 years, I finally have an app. It took one day to get something working, and about two months to get it into people's hands.
 
 Most of those two months were spent waiting.
