@@ -1,5 +1,6 @@
 ---
 import BlogLayout from '@/layouts/BlogLayout.astro';
+import SponsoredBadge from '@ui/SponsoredBadge.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { siteConfig } from '@/config';
 import { calculateReadingTime } from '@/lib/utils';
@@ -56,6 +57,7 @@ const relatedPosts: BlogPost[] = allPosts
   image={post.data.image}
   tags={post.data.tags}
   content={post.body || ''}
+  sponsorship={post.data.sponsorship}
 >
   <Content slot="content" />
 
@@ -76,6 +78,11 @@ const relatedPosts: BlogPost[] = allPosts
                   })}
                   <span class="mx-1">·</span>
                   {calculateReadingTime(relatedPost.body || '')} min read
+                  {relatedPost.data.sponsorship && (
+                    <span class="ml-2">
+                      <SponsoredBadge />
+                    </span>
+                  )}
                 </div>
                 <h3 class="font-semibold text-text group-hover:text-primary transition-colors line-clamp-2">
                   {relatedPost.data.title}

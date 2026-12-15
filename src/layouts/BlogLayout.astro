@@ -1,5 +1,6 @@
 ---
 import MarketingLayout from './MarketingLayout.astro';
+import SponsoredBadge from '@ui/SponsoredBadge.astro';
 import { Icon } from 'astro-icon/components';
 import { calculateReadingTime, formatDate } from '@/lib/utils';
 
@@ -11,9 +12,20 @@ interface Props {
   image?: string;
   tags?: string[];
   content: string;
+  /** Ad disclosure text, shown above the title on sponsored posts */
+  sponsorship?: string;
 }
 
-const { title, description, publishedDate, author, image, tags = [], content } = Astro.props;
+const {
+  title,
+  description,
+  publishedDate,
+  author,
+  image,
+  tags = [],
+  content,
+  sponsorship,
+} = Astro.props;
 
 const readingTime = calculateReadingTime(content);
 const formattedDate = formatDate(publishedDate, {
@@ -36,6 +48,18 @@ const formattedDate = formatDate(publishedDate, {
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Article Header -->
       <header class="mb-8">
+        {
+          sponsorship && (
+            <div
+              role="note"
+              aria-label="Sponsorship disclosure"
+              class="mb-8 p-5 rounded-lg border-2 border-warning bg-warning-bg"
+            >
+              <SponsoredBadge />
+              <p class="mt-3 text-lg font-semibold text-text">{sponsorship}</p>
+            </div>
+          )
+        }
         <h1 class="text-4xl font-bold text-text mb-4">{title}</h1>
         <p class="text-lg text-text-muted mb-6">{description}</p>
 
