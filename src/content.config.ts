@@ -12,6 +12,8 @@ const blog = defineCollection({
     image: z.string().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    /** Ad disclosure text. Setting it marks the post as sponsored everywhere it appears. */
+    sponsorship: z.string().optional(),
   }),
 });
 

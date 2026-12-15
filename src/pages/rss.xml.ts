@@ -25,9 +25,11 @@ export async function GET(context: APIContext) {
     description: siteConfig.description,
     site: context.site ?? siteConfig.url,
     items: sortedPosts.map((post: BlogPost) => ({
-      title: post.data.title,
+      title: post.data.sponsorship ? `[Sponsored] ${post.data.title}` : post.data.title,
       pubDate: post.data.publishedDate,
-      description: post.data.description,
+      description: post.data.sponsorship
+        ? `${post.data.sponsorship} ${post.data.description}`
+        : post.data.description,
       author: post.data.author,
       link: `/blog/${post.id}/`,
     })),

@@ -1,6 +1,7 @@
 ---
 import MarketingLayout from '@/layouts/MarketingLayout.astro';
 import Pagination from '@ui/Pagination.astro';
+import SponsoredBadge from '@ui/SponsoredBadge.astro';
 import { Icon } from 'astro-icon/components';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { siteConfig } from '@/config';
@@ -117,6 +118,7 @@ const getTypedTags = (tags: string[]) => tags.slice(0, 3);
                       </span>
                       <span>·</span>
                       <span>{calculateReadingTime(post.body || '')} min read</span>
+                      {post.data.sponsorship && <SponsoredBadge />}
                     </div>
                     <h2 class="text-xl font-bold text-text group-hover:text-primary transition-colors">
                       {post.data.title}
