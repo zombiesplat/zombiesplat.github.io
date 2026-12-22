@@ -12,6 +12,7 @@
  * <Footer />
  * ```
  */
+import ObfuscatedEmail from '@/components/ui/ObfuscatedEmail.astro';
 import { siteConfig } from '@/config';
 import { Icon } from 'astro-icon/components';
 import type { FeatureFlags, NavigationItem } from '@/lib/types';
@@ -53,9 +54,7 @@ const legalLinks = filterByFeature(footer.legal);
         <div class="mt-4 space-y-1 text-sm text-text-muted">
           {
             contact.email && (
-              <a href={`mailto:${contact.email}`} class="block hover:text-text transition-colors">
-                {contact.email}
-              </a>
+              <ObfuscatedEmail email={contact.email} class="block hover:text-text transition-colors" />
             )
           }
           <!--{-->

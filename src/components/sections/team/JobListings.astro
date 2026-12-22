@@ -17,6 +17,7 @@
  * ```
  */
 
+import ObfuscatedEmail from '@/components/ui/ObfuscatedEmail.astro';
 import { Icon } from 'astro-icon/components';
 
 interface Job {
@@ -127,9 +128,7 @@ const hasHeading = title || subtitle;
           <h3 class="text-lg font-semibold text-text">Don't see a role that fits?</h3>
           <p class="mt-2 text-text-muted">
             We're always looking for talented people. Send your resume to{' '}
-            <a href={`mailto:${contactEmail}`} class="text-primary hover:underline">
-              {contactEmail}
-            </a>{' '}
+            <ObfuscatedEmail email={contactEmail} class="text-primary hover:underline" />{' '}
             and tell us how you'd like to contribute.
           </p>
         </div>

@@ -1,11 +1,12 @@
 ---
+import ObfuscatedEmail from '@/components/ui/ObfuscatedEmail.astro';
 import MarketingLayout from '@/layouts/MarketingLayout.astro';
 import PageHeader from '@sections/content/PageHeader.astro';
 import SecurityBadges from '@sections/pricing/SecurityBadges.astro';
 import ValuesSection from '@sections/team/ValuesSection.astro';
 import FAQSection from '@sections/content/FAQSection.astro';
 import CTA from '@sections/marketing/CTA.astro';
-import { siteConfig } from '@/config';
+import { siteConfig, contact } from '@/config';
 
 const certifications = [
   {
@@ -193,15 +194,11 @@ const securityFAQs = [
           <div class="space-y-4">
             <div>
               <p class="text-sm text-text-muted">General Security</p>
-              <a href="mailto:hello@asteriskpound.com" class="text-primary hover:underline">
-                hello@asteriskpound.com
-              </a>
+              <ObfuscatedEmail email={contact.email} class="text-primary hover:underline" />
             </div>
             <div>
               <p class="text-sm text-text-muted">Privacy & Compliance</p>
-              <a href="mailto:hello@asteriskpound.com" class="text-primary hover:underline">
-                hello@asteriskpound.com
-              </a>
+              <ObfuscatedEmail email={contact.email} class="text-primary hover:underline" />
             </div>
           </div>
         </div>

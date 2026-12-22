@@ -1,0 +1,32 @@
+---
+/**
+ * ObfuscatedEmail - mailto link whose address is ROT18-scrambled in the HTML
+ *
+ * @description
+ * The plain address never appears in the built page; a small script restores
+ * it in the browser. Without JavaScript the link goes to the contact page.
+ * Slot content (e.g. an icon) renders before the address.
+ */
+import { rot18 } from '@/utils/rot18';
+
+interface Props {
+  email: string;
+  class?: string;
+  textClass?: string;
+}
+
+const { email, class: className, textClass } = Astro.props;
+---
+
+<a href="/contact" class={className} data-obfuscated-email={rot18(email)}><slot /><span class={textClass} data-email-text>Email us</span></a>
+
+<script>
+  import { rot18 } from '@/utils/rot18';
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-obfuscated-email]').forEach((link) => {
+    const email = rot18(link.dataset.obfuscatedEmail ?? '');
+    link.href = `mailto:${email}`;
+    const text = link.querySelector('[data-email-text]');
+    if (text) text.textContent = email;
+  });
+</script>

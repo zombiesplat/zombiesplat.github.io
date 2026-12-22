@@ -1,4 +1,5 @@
 ---
+import ObfuscatedEmail from '@/components/ui/ObfuscatedEmail.astro';
 import MarketingLayout from '@/layouts/MarketingLayout.astro';
 import PageHeader from '@sections/content/PageHeader.astro';
 import ContactForm from '@forms/ContactForm.astro';
@@ -36,15 +37,25 @@ const office = contact.address;
             <h2 class="text-2xl font-bold text-text mb-4">Other ways to reach us</h2>
             <div class="space-y-3">
               {
-                contactMethods.map((method) => (
-                  <a
-                    href={method.href}
-                    class="flex items-center gap-3 text-text-muted hover:text-primary transition-colors group"
-                  >
-                    <Icon name={method.icon} class="w-5 h-5 text-primary" />
-                    <span class="group-hover:underline">{method.value}</span>
-                  </a>
-                ))
+                contactMethods.map((method) =>
+                  method.href?.startsWith('mailto:') ? (
+                    <ObfuscatedEmail
+                      email={method.value}
+                      class="flex items-center gap-3 text-text-muted hover:text-primary transition-colors group"
+                      textClass="group-hover:underline"
+                    >
+                      <Icon name={method.icon} class="w-5 h-5 text-primary" />
+                    </ObfuscatedEmail>
+                  ) : (
+                    <a
+                      href={method.href}
+                      class="flex items-center gap-3 text-text-muted hover:text-primary transition-colors group"
+                    >
+                      <Icon name={method.icon} class="w-5 h-5 text-primary" />
+                      <span class="group-hover:underline">{method.value}</span>
+                    </a>
+                  )
+                )
               }
             </div>
           </div>
